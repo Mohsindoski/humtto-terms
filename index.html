@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUMTTO — Gift Card Terms & Conditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Kaushan+Script&family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161C;        /* card black */
+    --panel:#1D2029;
+    --gold:#E8B44A;       /* card gold */
+    --white:#FAFAF7;
+    --muted:#9AA0AE;
+    --line:#2C3040;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--ink);
+    color:var(--white);
+    font-family:'Archivo',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.rtl{font-family:'Noto Kufi Arabic','Archivo',sans-serif}
+
+  .wrap{max-width:640px;margin:0 auto;padding:28px 20px 60px}
+
+  /* ── header mirrors the physical card ── */
+  .card-head{
+    text-align:center;
+    padding:34px 16px 30px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #232734 0%, var(--panel) 55%, var(--ink) 100%);
+    position:relative;
+    overflow:hidden;
+  }
+  .card-head::after{
+    content:"";
+    position:absolute;inset:auto -30% -60% -30%;height:120px;
+    background:linear-gradient(90deg,transparent,rgba(232,180,74,.14),transparent);
+    filter:blur(18px);
+  }
+  .yr{color:var(--gold);font-weight:700;letter-spacing:.35em;font-size:.85rem}
+  .wc{font-weight:900;font-size:clamp(2rem,8vw,2.8rem);letter-spacing:.04em;line-height:1.05;margin-top:2px}
+  .script{
+    font-family:'Kaushan Script',cursive;
+    color:var(--gold);
+    font-size:clamp(1.3rem,5.5vw,1.7rem);
+    margin-top:14px;
+  }
+  body.rtl .script{font-family:'Noto Kufi Arabic',sans-serif;font-weight:600;font-size:1.15rem}
+  .amount{font-weight:900;font-size:clamp(2.6rem,11vw,3.6rem);letter-spacing:.02em;line-height:1}
+  .iqd{color:var(--gold);font-weight:700;font-size:1.1rem;letter-spacing:.25em}
+  .expiry{
+    margin-top:16px;color:var(--muted);font-size:.85rem;font-weight:500
+  }
+  .expiry b{color:var(--white)}
+
+  /* ── language switch ── */
+  .langs{display:flex;gap:8px;justify-content:center;margin:26px 0 6px}
+  .langs button{
+    background:none;border:1px solid var(--line);color:var(--muted);
+    font-family:inherit;font-weight:700;font-size:.85rem;
+    padding:9px 18px;border-radius:999px;cursor:pointer;
+    transition:all .15s ease;
+  }
+  .langs button.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+  .langs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ── terms ── */
+  .terms{margin-top:26px}
+  h1.title{
+    font-size:.8rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--gold);text-align:center;margin-bottom:22px
+  }
+  body.rtl h1.title{letter-spacing:.08em;font-size:.95rem}
+  .rule{
+    display:flex;gap:16px;align-items:flex-start;
+    padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .rule:last-child{border-bottom:none}
+  .n{
+    flex:0 0 34px;height:34px;border-radius:50%;
+    border:1.5px solid var(--gold);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:.95rem;margin-top:2px;
+  }
+  .rule p{font-size:1rem;line-height:1.65;color:var(--white);font-weight:500}
+  .rule p b{color:var(--gold)}
+  body.rtl .rule p{line-height:1.9}
+
+  .foot{
+    margin-top:34px;text-align:center;color:var(--muted);
+    font-size:.8rem;line-height:1.7
+  }
+  .foot .brand{color:var(--white);font-weight:900;letter-spacing:.2em;font-size:.95rem}
+
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:no-preference){
+    .card-head{animation:rise .5s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- header styled like the physical gift card -->
+  <header class="card-head">
+    <div class="yr">2026</div>
+    <div class="wc">WORLD CUP</div>
+    <div class="script" id="giftLabel">gift card</div>
+    <div class="amount">20,000</div>
+    <div class="iqd">IQD</div>
+    <div class="expiry" id="expiryLine">This card expires on <b>31/7/2026</b></div>
+  </header>
+
+  <nav class="langs" aria-label="Language">
+    <button id="b-en" class="on" onclick="setLang('en')">English</button>
+    <button id="b-ku" onclick="setLang('ku')">سۆرانی</button>
+    <button id="b-bd" onclick="setLang('bd')">بادینی</button>
+    <button id="b-ar" onclick="setLang('ar')">العربية</button>
+  </nav>
+
+  <!-- ENGLISH -->
+  <section class="terms" id="t-en">
+    <h1 class="title">Terms &amp; Conditions</h1>
+    <div class="rule"><span class="n">1</span>
+      <p>The <b>15% Discount Card</b> and the <b>20,000 IQD Gift Card</b> cannot be combined on the same item. Only <b>one card per item</b> is accepted.</p></div>
+    <div class="rule"><span class="n">2</span>
+      <p>If you hold more than one 20,000 IQD Gift Card, they may all be used on the same day, but <b>each card applies to a different item</b>. More than one card cannot be used on a single item.</p></div>
+    <div class="rule"><span class="n">3</span>
+      <p>This card is valid until <b>31/7/2026</b> and cannot be exchanged for cash.</p></div>
+    <div class="rule"><span class="n">4</span>
+      <p>HUMTTO reserves the right to the final decision in case of any dispute.</p></div>
+  </section>
+
+  <!-- KURDISH (SORANI) -->
+  <section class="terms" id="t-ku" hidden>
+    <h1 class="title">مەرجەکانی بەکارهێنان</h1>
+    <div class="rule"><span class="n">1</span>
+      <p><b>کارتی داشکاندنی ٪15</b> و <b>کارتی دیاری 20,000 دینار</b> ناتوانرێت پێکەوە بۆ یەک کاڵا بەکاربهێنرێن. تەنها <b>یەک کارت بۆ هەر کاڵایەک</b> ڕێگەپێدراوە.</p></div>
+    <div class="rule"><span class="n">2</span>
+      <p>ئەگەر زیاتر لە یەک کارتی دیاری 20,000 دینارت هەیە، دەتوانرێت هەموویان لە هەمان ڕۆژدا بەکاربهێنرێن، بەڵام <b>هەر کارتێک بۆ کاڵایەکی جیاواز</b> — زیاتر لە یەک کارت بۆ یەک کاڵا ڕێگەپێنەدراوە.</p></div>
+    <div class="rule"><span class="n">3</span>
+      <p>ئەم کارتە تا <b>31/7/2026</b> کارایە و ناگۆڕدرێتەوە بە پارەی نەقد.</p></div>
+    <div class="rule"><span class="n">4</span>
+      <p>HUMTTO مافی بڕیاری کۆتایی هەیە لە کاتی هەر ناکۆکییەکدا.</p></div>
+  </section>
+
+  <!-- KURDISH (BADINI) -->
+  <section class="terms" id="t-bd" hidden>
+    <h1 class="title">مەرجێن بکارئینانێ</h1>
+    <div class="rule"><span class="n">1</span>
+      <p><b>کارتا داشکاندنا ٪15</b> و <b>کارتا دیاری یا 20,000 دیناری</b> نەشێن پێکڤە بۆ ئێک کاڵایێ بهێنە بکارئینان. تنێ <b>ئێک کارت بۆ هەر کاڵایەکی</b> دهێتە قبوولکرن.</p></div>
+    <div class="rule"><span class="n">2</span>
+      <p>ئەگەر پتر ژ ئێک کارتا دیاری یا 20,000 دیناری د دەستێ تەدا هەبن، دشێن هەمی د ئێک ڕۆژیدا بهێنە بکارئینان، بەلێ <b>هەر کارتەک بۆ کاڵایەکێ جودا</b> — پتر ژ ئێک کارتێ بۆ ئێک کاڵایێ نەشێت بهێتە بکارئینان.</p></div>
+    <div class="rule"><span class="n">3</span>
+      <p>ئەڤ کارتە هەتا <b>31/7/2026</b> کارایە و نەشێت ب پارەیێ نەقد بهێتە گهۆڕین.</p></div>
+    <div class="rule"><span class="n">4</span>
+      <p>HUMTTO مافێ بڕیارا دوماهیێ هەیە د دەمێ هەر ناکۆکیەکێدا.</p></div>
+  </section>
+
+  <!-- ARABIC -->
+  <section class="terms" id="t-ar" hidden>
+    <h1 class="title">الشروط والأحكام</h1>
+    <div class="rule"><span class="n">1</span>
+      <p>لا يمكن الجمع بين <b>بطاقة الخصم 15%</b> و<b>بطاقة الهدية 20,000 دينار عراقي</b> على نفس المنتج. يُقبل <b>استخدام بطاقة واحدة فقط لكل منتج</b>.</p></div>
+    <div class="rule"><span class="n">2</span>
+      <p>إذا كان لديك أكثر من بطاقة هدية بقيمة 20,000 دينار، يمكن استخدامها جميعاً في نفس اليوم، ولكن <b>كل بطاقة تُستخدم لمنتج مختلف</b> — لا يجوز استخدام أكثر من بطاقة واحدة لنفس المنتج.</p></div>
+    <div class="rule"><span class="n">3</span>
+      <p>هذه البطاقة صالحة حتى <b>31/7/2026</b> ولا يمكن استبدالها نقداً.</p></div>
+    <div class="rule"><span class="n">4</span>
+      <p>تحتفظ HUMTTO بحق القرار النهائي في حال وجود أي خلاف.</p></div>
+  </section>
+
+  <footer class="foot">
+    <div class="brand">HUMTTO</div>
+    <div id="footNote">Present this page to our staff if you have any questions.</div>
+  </footer>
+</div>
+
+<script>
+  const strings = {
+    en:{gift:"gift card", expiry:'This card expires on <b>31/7/2026</b>', foot:"Present this page to our staff if you have any questions.", dir:"ltr"},
+    ku:{gift:"کارتی دیاری", expiry:'ئەم کارتە تا <b>31/7/2026</b> کارایە', foot:"ئەگەر هەر پرسیارێکت هەیە، ئەم پەڕەیە پیشانی ستافەکەمان بدە.", dir:"rtl"},
+    bd:{gift:"کارتا دیاری", expiry:'ئەڤ کارتە هەتا <b>31/7/2026</b> کارایە', foot:"ئەگەر هەر پسیارەکا تە هەبیت، ڤێ پەڕێ نیشا ستافێ مە بدە.", dir:"rtl"},
+    ar:{gift:"بطاقة هدية", expiry:'هذه البطاقة صالحة حتى <b>31/7/2026</b>', foot:"اعرض هذه الصفحة لموظفينا إذا كان لديك أي استفسار.", dir:"rtl"}
+  };
+  function setLang(l){
+    ["en","ku","bd","ar"].forEach(x=>{
+      document.getElementById("t-"+x).hidden = (x!==l);
+      document.getElementById("b-"+x).classList.toggle("on", x===l);
+    });
+    const s = strings[l];
+    document.getElementById("giftLabel").textContent = s.gift;
+    document.getElementById("expiryLine").innerHTML = s.expiry;
+    document.getElementById("footNote").textContent = s.foot;
+    document.documentElement.lang = l;
+    document.documentElement.dir = s.dir;
+    document.body.classList.toggle("rtl", s.dir==="rtl");
+  }
+</script>
+</body>
+</html>
